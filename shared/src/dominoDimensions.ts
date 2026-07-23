@@ -1,6 +1,6 @@
 /** Standard domino dimensions (real-world: 48×24×7.5 mm, 8.5 g). */
 
-const FT_PER_M = 3.280839895;
+export const FT_PER_M = 3.280839895;
 
 /** Thickness along the topple line (7.5 mm). */
 export const DOMINO_THICKNESS_M = 0.0075;

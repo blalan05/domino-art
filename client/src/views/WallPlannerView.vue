@@ -5,6 +5,7 @@ import type { Project, WallProjectData } from '@domino-art/shared';
 import { useAuthStore } from '@/stores/auth';
 import { api } from '@/lib/api';
 import WallPlannerEditor from '@/components/wall/WallPlannerEditor.vue';
+import Preview3DWall from '@/components/preview/Preview3DWall.vue';
 
 const route = useRoute();
 const auth = useAuthStore();
@@ -42,5 +43,8 @@ async function save(data: WallProjectData) {
   <div v-if="project">
     <v-container class="py-4"><h1 class="text-h5">{{ project.name }} · Wall Planner</h1></v-container>
     <WallPlannerEditor :project-data="project.data as WallProjectData" :colors="auth.colors" @update="save" />
+    <v-container class="py-4">
+      <Preview3DWall :project-data="project.data as WallProjectData" :colors="auth.colors" />
+    </v-container>
   </div>
 </template>

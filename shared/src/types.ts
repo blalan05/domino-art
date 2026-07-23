@@ -36,6 +36,37 @@ export interface Color {
 /** Direction the field topples: horizontal = along rows (left to right), vertical = along columns (top to bottom). */
 export type ToppleDirection = 'horizontal' | 'vertical';
 
+/**
+ * Field construction variants (DominoPlanner / Domino-Tim structure types):
+ * - standard: regular rectangular grid
+ * - crossover: alternate lines shifted half a pitch
+ * - diagonal: dominos yawed 45° to the grid
+ * - circle: rows arranged as concentric rings, toppled from the center out
+ */
+export type FieldVariant = 'standard' | 'crossover' | 'diagonal' | 'circle';
+
+/** Per-cell placement variant override (null/absent = field default). */
+export type CellVariant = 'crossover' | 'diagonal';
+
+/** A no-go rectangle inside the room (furniture, columns, ...). */
+export interface RoomObstacle {
+  id: string;
+  /** Feet from the room's left edge. */
+  xFt: number;
+  /** Feet from the room's top edge. */
+  zFt: number;
+  widthFt: number;
+  depthFt: number;
+  label?: string;
+}
+
+/** The real-world floor space available for the build. */
+export interface RoomSpec {
+  widthFt: number;
+  depthFt: number;
+  obstacles: RoomObstacle[];
+}
+
 export interface FieldProjectData {
   rows: number;
   cols: number;
@@ -44,6 +75,11 @@ export interface FieldProjectData {
   matchMode: 'lab' | 'rgb';
   sourceImageId?: string | null;
   toppleDirection?: ToppleDirection;
+  fieldVariant?: FieldVariant;
+  /** Parallel to `cells`; marks regions with a placement variant. */
+  cellVariants?: (CellVariant | null)[];
+  /** Available floor space; null/absent = unconstrained. */
+  room?: RoomSpec | null;
 }
 
 export interface WallProjectData {
